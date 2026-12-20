@@ -1,6 +1,5 @@
 name: ganakix
 description: A thin Dart client for the Ganakix astrology API, one method per route, with no dependencies.
 version: 0.1.0
-publish_to: none
 environment:
   sdk: ^3.3.0
