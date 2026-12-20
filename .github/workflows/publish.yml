@@ -1,0 +1,21 @@
+name: Publish
+
+# Runs only when a version tag (v0.1.0) is pushed. There is no token or secret
+# here: the store trusts this workflow through OIDC (trusted publishing), set
+# up by the owner on the store's site.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  # pub.dev checks the tag against pubspec.yaml's version (tag pattern v{{version}}).
+  publish:
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      environment: release
+      use-flutter: false
