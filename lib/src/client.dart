@@ -52,7 +52,11 @@ Future<TransportReply> _ioTransport(
   try {
     final req = await client.openUrl(method, url);
     headers.forEach(req.headers.set);
-    if (body != null) req.add(utf8.encode(body));
+    if (body != null) {
+      final bytes = utf8.encode(body);
+      req.contentLength = bytes.length;
+      req.add(bytes);
+    }
     final res = await req.close();
     final text = await res.transform(utf8.decoder).join();
     final out = <String, String>{};
