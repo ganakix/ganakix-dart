@@ -7,7 +7,14 @@ dependencies. It uses `dart:io`; on the web, pass your own `transport`.
 
 ## Install
 
-From GitHub, until the package is on pub.dev:
+From pub.dev ([ganakix](https://pub.dev/packages/ganakix)):
+
+```sh
+dart pub add ganakix
+# Flutter: flutter pub add ganakix
+```
+
+Or from GitHub:
 
 ```sh
 dart pub add ganakix --git-url https://github.com/ganakix/ganakix-dart
