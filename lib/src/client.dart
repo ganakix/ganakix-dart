@@ -13,7 +13,7 @@ import 'operations.dart';
 const defaultBaseUrl = 'https://api.ganakix.com/v1';
 
 /// This package's version, sent in the User-Agent header.
-const ganakixVersion = '0.1.1';
+const ganakixVersion = '0.1.2';
 
 /// What a transport returns: the status, the headers (lower-case names) and the body text.
 class TransportReply {
