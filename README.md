@@ -3,7 +3,7 @@
 A thin client for the Ganakix astrology API: one method per route, no
 dependencies. It uses `dart:io`; on the web, pass your own `transport`.
 
-> Preview release, version 0.1.0.
+> Preview release, version 0.1.1.
 
 ## Install
 
@@ -52,6 +52,8 @@ query parameters as arguments. Every method also takes `requestId:`. It returns
 the API's reply as sent: `success`, `version`, `request_id`, `timestamp` and
 `data`. Any reply outside 2xx throws `GanakixError` with `status`, `code`,
 `requestId` and `body`.
+
+The same call as a program you can run: [example/example.dart](example/example.dart).
 
 ## Live smoke test
 

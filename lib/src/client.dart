@@ -9,35 +9,57 @@ import 'dart:io';
 
 import 'operations.dart';
 
+/// The API's address, used when no other `baseUrl` is given.
 const defaultBaseUrl = 'https://api.ganakix.com/v1';
-const ganakixVersion = '0.1.0';
+
+/// This package's version, sent in the User-Agent header.
+const ganakixVersion = '0.1.1';
 
 /// What a transport returns: the status, the headers (lower-case names) and the body text.
 class TransportReply {
+  /// The HTTP status.
   final int status;
+
+  /// The reply's headers, with lower-case names.
   final Map<String, String> headers;
+
+  /// The reply's body as text.
   final String body;
+
+  /// A reply with its [status], [headers] and [body].
   const TransportReply(this.status, this.headers, this.body);
 }
 
+/// Sends one request and returns the reply; pass your own to [GanakixClient] in a test.
 typedef Transport = Future<TransportReply> Function(
     String method, Uri url, Map<String, String> headers, String? body);
 
 /// A reply that is not a success: the HTTP status, and the API's error code and message when it sent them.
 class GanakixError implements Exception {
+  /// The HTTP status.
   final int status;
+
+  /// The API's error code, such as `INVALID_API_KEY`, when it sent one.
   final String? code;
+
+  /// The API's error message, when it sent one.
   final String? message;
+
+  /// The reply's `x-request-id`, to quote when you write to support.
   final String? requestId;
+
+  /// The reply's body: decoded JSON, or the text when it was not JSON.
   final Object? body;
 
+  /// An error for a reply with this [status], [body] and [requestId].
   GanakixError(this.status, this.body, this.requestId)
       : code = _error(body)?['code'] as String?,
         message = _error(body)?['message'] as String?;
 
   static Map<String, dynamic>? _error(Object? body) {
-    if (body is Map && body['error'] is Map)
+    if (body is Map && body['error'] is Map) {
       return Map<String, dynamic>.from(body['error'] as Map);
+    }
     return null;
   }
 
@@ -68,12 +90,14 @@ Future<TransportReply> _ioTransport(
   }
 }
 
+/// The full address of a call: [path] with its parameters filled in, and the [query] without null values.
 Uri buildUrl(String baseUrl, String path,
     {Map<String, String>? pathParams, Map<String, Object?>? query}) {
   final filled = path.replaceAllMapped(RegExp(r'\{(\w+)\}'), (m) {
     final v = pathParams?[m[1]!];
-    if (v == null || v.isEmpty)
+    if (v == null || v.isEmpty) {
       throw ArgumentError('missing path parameter ${m[1]}');
+    }
     return Uri.encodeComponent(v);
   });
   final pairs = <String>[
@@ -91,9 +115,12 @@ Uri buildUrl(String baseUrl, String path,
 ///     final reply = await ganakix.panchanga({'datetime_utc': '...', 'latitude': 0, 'longitude': 0});
 class GanakixClient extends GanakixOperations {
   final String _apiKey;
+
+  /// The API's address, [defaultBaseUrl] unless another was given.
   final String baseUrl;
   final Transport _transport;
 
+  /// A client with your [apiKey]. Throws an [ArgumentError] when the key is empty.
   GanakixClient(
       {required String apiKey,
       this.baseUrl = defaultBaseUrl,
